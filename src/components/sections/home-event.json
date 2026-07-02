@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_home_events",
+  "info": {
+    "displayName": "Home Event"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "start_date": {
+      "type": "date"
+    },
+    "end_date": {
+      "type": "date"
+    },
+    "tag": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

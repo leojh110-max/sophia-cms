@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_home_featured_sections",
+  "info": {
+    "displayName": "Home Featured Section"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

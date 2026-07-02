@@ -1,0 +1,41 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_uses",
+  "info": {
+    "singularName": "about-us",
+    "pluralName": "about-uses",
+    "displayName": "About Us"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo_title": {
+      "type": "string"
+    },
+    "seo_description": {
+      "type": "text"
+    },
+    "hero": {
+      "type": "component",
+      "component": "sections.about-us-hero",
+      "repeatable": false
+    },
+    "journey": {
+      "type": "component",
+      "component": "sections.about-us-journey",
+      "repeatable": false
+    },
+    "craftmanship": {
+      "type": "component",
+      "component": "sections.about-us-craftmanship",
+      "repeatable": false
+    },
+    "manifesto": {
+      "type": "component",
+      "component": "sections.about-us-manifesto",
+      "repeatable": false
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "singleType",
+  "collectionName": "homes",
+  "info": {
+    "singularName": "home",
+    "pluralName": "homes",
+    "displayName": "Home"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo_title": {
+      "type": "string"
+    },
+    "seo_description": {
+      "type": "text"
+    },
+    "section_carousel": {
+      "type": "component",
+      "component": "shared.carousel-item",
+      "repeatable": true
+    },
+    "section_event": {
+      "type": "component",
+      "component": "sections.home-event",
+      "repeatable": true
+    },
+    "section_featured": {
+      "type": "component",
+      "component": "sections.home-featured-section",
+      "repeatable": false
+    },
+    "section_visit_us": {
+      "type": "component",
+      "component": "sections.home-visit-us",
+      "repeatable": false
+    },
+    "section_latest_creations": {
+      "type": "component",
+      "component": "sections.home-latest-creations",
+      "repeatable": false
+    },
+    "section_story": {
+      "type": "component",
+      "component": "sections.home-story",
+      "repeatable": false
+    },
+    "section_category": {
+      "type": "component",
+      "component": "sections.home-category",
+      "repeatable": false
+    },
+    "section_celebrate": {
+      "type": "component",
+      "component": "sections.home-celebrate",
+      "repeatable": false
+    }
+  }
+}

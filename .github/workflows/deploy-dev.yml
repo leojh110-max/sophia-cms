@@ -1,0 +1,57 @@
+name: deploy-dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  REGION: us-central1
+  REGISTRY: us-central1-docker.pkg.dev
+  IMAGE_REPO: sophia/cms
+  SERVICE: sophia-cms
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-dev-cms
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.REGISTRY }} --quiet
+
+      - name: Build & push image
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/${{ env.IMAGE_REPO }}
+        run: |
+          set -euo pipefail
+          TAG="${IMAGE}:${GITHUB_SHA}"
+          docker build -f Dockerfile.prod -t "$TAG" -t "${IMAGE}:latest" .
+          docker push "$TAG"
+          docker push "${IMAGE}:latest"
+
+      - name: Deploy Cloud Run service
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ secrets.GCP_PROJECT_ID }}/${{ env.IMAGE_REPO }}
+        run: |
+          set -euo pipefail
+          gcloud run deploy "${SERVICE}" \
+            --image="${IMAGE}:${GITHUB_SHA}" \
+            --region="${REGION}" \
+            --project="${{ secrets.GCP_PROJECT_ID }}" \
+            --quiet

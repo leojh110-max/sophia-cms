@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache libc6-compat python3 make g++
+
+COPY package.json package-lock.json ./
+RUN npm install
+
+COPY . .
+
+ENV NODE_ENV=development
+ENV HOST=0.0.0.0
+ENV PORT=1337
+ENV CHOKIDAR_USEPOLLING=true
+
+EXPOSE 1337
+
+CMD ["npm", "run", "develop"]

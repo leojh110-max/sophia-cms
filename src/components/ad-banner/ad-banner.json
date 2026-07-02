@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_ad_banner_ad_banners",
+  "info": {
+    "displayName": "ad_banner"
+  },
+  "options": {},
+  "attributes": {
+    "banner_text": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

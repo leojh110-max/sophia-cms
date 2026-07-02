@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_home_categories",
+  "info": {
+    "displayName": "Home Category"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "category_list": {
+      "type": "component",
+      "component": "shared.home-category-item",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

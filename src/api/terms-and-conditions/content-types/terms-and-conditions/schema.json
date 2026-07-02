@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "terms_and_conditions_s",
+  "info": {
+    "singularName": "terms-and-conditions",
+    "pluralName": "terms-and-conditions-s",
+    "displayName": "Terms and Conditions"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "content": {
+      "type": "richtext"
+    }
+  }
+}

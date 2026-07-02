@@ -1,0 +1,49 @@
+{
+  "kind": "singleType",
+  "collectionName": "app_configs",
+  "info": {
+    "singularName": "app-config",
+    "pluralName": "app-configs",
+    "displayName": "App Config"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "app_name": {
+      "type": "string"
+    },
+    "link_facebook": {
+      "type": "string"
+    },
+    "link_instagram": {
+      "type": "string"
+    },
+    "link_pinterest": {
+      "type": "string"
+    },
+    "link_youtube": {
+      "type": "string"
+    },
+    "ad_banner": {
+      "type": "component",
+      "component": "ad-banner.ad-banner",
+      "repeatable": true
+    },
+    "dialog_promotion": {
+      "type": "component",
+      "component": "sections.promotion-dialog",
+      "repeatable": false
+    },
+    "phone_number": {
+      "type": "string"
+    },
+    "support_mail": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    }
+  }
+}

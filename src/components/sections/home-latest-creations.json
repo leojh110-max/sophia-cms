@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_home_latest_creations",
+  "info": {
+    "displayName": "Home Latest Creations"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "buttonText": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
