@@ -183,7 +183,7 @@ export interface SharedCarouselItem extends Struct.ComponentSchema {
 export interface SharedHomeCategoryItem extends Struct.ComponentSchema {
   collectionName: 'components_shared_home_category_items';
   info: {
-    displayName: 'Home Category Item';
+    displayName: 'Main Category';
   };
   attributes: {
     href: Schema.Attribute.String;
